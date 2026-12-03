@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEDOT.TIK - Downloader Video TikTok</title>
+<meta name="description" content="Unduh video TikTok tanpa watermark, gratis dan cepat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000;--paper:#fff;--bg:#f4f4f0;--yellow:#ffe500;--pink:#ff4d8d;--blue:#3d6bff;--green:#00d68f;--red:#ff3b30;
+  --bd:3px solid var(--ink);--sh:6px 6px 0 var(--ink);--sh-s:3px 3px 0 var(--ink);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;min-height:100vh;background-image:linear-gradient(var(--ink) 1px,transparent 1px),linear-gradient(90deg,var(--ink) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px;background-blend-mode:soft-light}
+.ic{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;flex:none}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+
+/* header */
+header{background:var(--paper);border-bottom:var(--bd)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.35rem;letter-spacing:-.5px;text-decoration:none}
+.logo b{display:grid;place-items:center;width:40px;height:40px;background:var(--yellow);border:var(--bd);box-shadow:var(--sh-s)}
+.tag{background:var(--ink);color:var(--yellow);padding:4px 10px;font-weight:700;font-size:.85rem}
+
+/* hero */
+.hero{padding:48px 0 28px}
+.hero h1{font-size:clamp(2.4rem,9vw,4.6rem);line-height:.98;letter-spacing:-2px;font-weight:700;max-width:12ch}
+.hero h1 span{background:var(--pink);padding:0 .15em;border:var(--bd);display:inline-block;transform:rotate(-1.5deg);box-shadow:var(--sh-s)}
+.hero p{margin-top:18px;max-width:46ch;font-size:1.1rem;font-weight:500}
+
+/* form */
+.box{background:var(--paper);border:var(--bd);box-shadow:var(--sh);padding:18px}
+.field{display:flex;gap:12px;flex-wrap:wrap}
+.input{flex:1 1 260px;display:flex;align-items:center;gap:10px;border:var(--bd);padding:0 12px;background:var(--paper)}
+.input:focus-within{outline:4px solid var(--blue);outline-offset:2px}
+.input input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-weight:500;padding:15px 0;background:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:700;font-size:1rem;color:var(--ink);background:var(--yellow);border:var(--bd);box-shadow:var(--sh-s);padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn:focus-visible,.paste:focus-visible,summary:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+.btn.go{background:var(--pink)}
+.btn.alt{background:var(--green)}
+.btn.blue{background:var(--blue);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.paste{background:var(--ink);color:var(--paper);border:0;font:inherit;font-weight:700;padding:7px 10px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.hint{margin-top:12px;font-size:.9rem;font-weight:500;display:flex;gap:8px;align-items:center}
+
+/* states */
+#out{margin:30px 0 10px}
+.msg{display:flex;gap:12px;align-items:flex-start;border:var(--bd);box-shadow:var(--sh-s);padding:14px 16px;font-weight:700}
+.msg.err{background:var(--red);color:#fff}
+.load{display:flex;gap:16px;align-items:center;background:var(--yellow);border:var(--bd);box-shadow:var(--sh);padding:18px;font-weight:700}
+.bars{display:flex;gap:5px;align-items:flex-end;height:30px}
+.bars i{width:9px;background:var(--ink);animation:bar .7s steps(3) infinite alternate}
+.bars i:nth-child(2){animation-delay:.15s}.bars i:nth-child(3){animation-delay:.3s}
+@keyframes bar{from{height:6px}to{height:30px}}
+
+/* result */
+.res{display:grid;grid-template-columns:240px 1fr;gap:0;background:var(--paper);border:var(--bd);box-shadow:var(--sh)}
+.thumb{border-right:var(--bd);background:var(--ink);display:grid;place-items:center;min-height:240px;position:relative}
+.thumb img,.thumb video{width:100%;height:100%;max-height:420px;object-fit:cover;display:block}
+.thumb .ph{color:var(--yellow);padding:30px}.thumb .ph .ic{width:64px;height:64px}
+.info{padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.who{display:inline-flex;align-items:center;gap:8px;background:var(--green);border:var(--bd);padding:3px 10px;font-weight:700;align-self:flex-start;max-width:100%}
+.who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.title{font-size:1.2rem;font-weight:700;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{display:inline-flex;gap:6px;align-items:center;border:var(--bd);padding:3px 10px;font-weight:700;font-size:.9rem;background:var(--bg)}
+.dl{display:flex;flex-direction:column;gap:12px;margin-top:auto}
+.dl .btn{justify-content:space-between;text-align:left}
+.dl .btn span{display:inline-flex;gap:10px;align-items:center}
+.sub{font-weight:700;font-size:1.05rem;display:flex;gap:8px;align-items:center;margin:24px 0 12px}
+.imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.imgs a{display:block;border:var(--bd);box-shadow:var(--sh-s);background:var(--ink);position:relative;aspect-ratio:3/4;overflow:hidden}
+.imgs img{width:100%;height:100%;object-fit:cover;display:block}
+.imgs a b{position:absolute;right:0;bottom:0;background:var(--yellow);border-top:var(--bd);border-left:var(--bd);padding:4px 7px;display:flex}
+details{margin-top:24px;border:var(--bd);background:var(--paper)}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;display:flex;gap:8px;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+pre{border-top:var(--bd);padding:14px;overflow:auto;max-height:320px;font-size:.8rem;background:var(--ink);color:var(--green);white-space:pre-wrap;word-break:break-all}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:46px 0}
+.step{background:var(--paper);border:var(--bd);box-shadow:var(--sh-s);padding:18px}
+.step .badge{display:grid;place-items:center;width:46px;height:46px;border:var(--bd);margin-bottom:12px}
+.step:nth-child(1) .badge{background:var(--yellow)}.step:nth-child(2) .badge{background:var(--pink)}.step:nth-child(3) .badge{background:var(--green)}
+.step h3{font-size:1.1rem;margin-bottom:4px}
+.step p{font-weight:500;font-size:.95rem}
+
+footer{background:var(--ink);color:var(--paper);padding:26px 0;margin-top:30px;border-top:var(--bd)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:500;font-size:.9rem}
+footer b{color:var(--yellow)}
+
+@media(max-width:640px){
+  .res{grid-template-columns:1fr}
+  .thumb{border-right:0;border-bottom:var(--bd);min-height:200px}
+  .thumb img,.thumb video{max-height:360px}
+  .hero{padding-top:34px}
+  .field .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Ikon brutalism: garis tebal, ujung kotak, sudut tajam -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 2v14M5 10l7 7 7-7M3 21h18"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M9 7H4v10h5M15 7h5v10h-5M8 12h8"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><path d="M5 4h14v17H5zM9 2h6v4H9zM9 12h6M9 16h6"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="M2 5h14v14H2zM16 10l6-3v10l-6-3"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V4l11-2v14M9 18H3v4h6zM20 16h-6v4h6z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 17l6-6 5 5 3-3 4 4M15 8h2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M3 12l6 6L21 5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 2L1 21h22zM12 9v6M12 18v1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M8 3h8v8H8zM3 21v-5h18v5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21L3 12V5h6l3 3 3-3h6v7z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M3 3h18v14h-9l-5 4v-4H3z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12l5-6h12l5 6-5 6H6zM10 10h4v4h-4z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 20V10h8V4l8 8-8 8v-6H8"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6L2 12l6 6M16 6l6 6-6 6M14 3l-4 18"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l9 3v7l-9 10-9-10V5z"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><b><svg class="ic"><use href="#i-down"/></svg></b>SEDOT.TIK</a>
+    <span class="tag">GRATIS</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Sedot video <span>TikTok</span> tanpa watermark.</h1>
+    <p>Tempel tautan video, tekan tombol, lalu unduh. Tanpa daftar, tanpa aplikasi.</p>
+  </section>
+
+  <section class="box" aria-label="Form unduh">
+    <div class="field">
+      <label class="input">
+        <svg class="ic"><use href="#i-link"/></svg>
+        <input id="url" type="url" inputmode="url" autocomplete="off" placeholder="https://vt.tiktok.com/..." aria-label="Tautan video TikTok">
+        <button class="paste" id="paste" type="button"><svg class="ic"><use href="#i-paste"/></svg>Tempel</button>
+      </label>
+      <button class="btn go" id="go" type="button"><svg class="ic"><use href="#i-down"/></svg>Unduh</button>
+    </div>
+    <p class="hint"><svg class="ic"><use href="#i-shield"/></svg>Hanya untuk konten milik sendiri atau yang sudah diizinkan pemiliknya.</p>
+  </section>
+
+  <section id="out" aria-live="polite"></section>
+
+  <section class="steps" aria-label="Cara pakai">
+    <div class="step"><div class="badge"><svg class="ic"><use href="#i-share"/></svg></div><h3>Salin tautan</h3><p>Di TikTok, buka video lalu tekan Bagikan dan Salin tautan.</p></div>
+    <div class="step"><div class="badge"><svg class="ic"><use href="#i-paste"/></svg></div><h3>Tempel di sini</h3><p>Isi kolom di atas dengan tautan tadi, lalu tekan Unduh.</p></div>
+    <div class="step"><div class="badge"><svg class="ic"><use href="#i-bolt"/></svg></div><h3>Pilih hasilnya</h3><p>Simpan sebagai video, audio, atau gambar sesuai pilihan.</p></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span><b>SEDOT.TIK</b> tidak berafiliasi dengan TikTok.</span><span>Dibuat dengan API Nexadev</span></div>
+</footer>
+
+<script>
+const API = "https://api.nexadev.my.id/api/snaptik/?url=";
+const $ = s => document.querySelector(s);
+const out = $("#out"), input = $("#url"), goBtn = $("#go");
+const ico = (n, c = "") => `<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* ---------- Tempel dari clipboard ---------- */
+$("#paste").addEventListener("click", async () => {
+  try {
+    const t = await navigator.clipboard.readText();
+    if (t) { input.value = t.trim(); input.focus(); }
+  } catch (e) { input.focus(); showErr("Browser tidak mengizinkan akses clipboard. Tempel manual dengan tahan lama di kolom."); }
+});
+input.addEventListener("keydown", e => { if (e.key === "Enter") run(); });
+goBtn.addEventListener("click", run);
+
+/* ---------- UI helper ---------- */
+function showErr(m) { out.innerHTML = `<div class="msg err">${ico("alert")}<div>${esc(m)}</div></div>`; }
+function showLoad() {
+  out.innerHTML = `<div class="load"><div class="bars"><i></i><i></i><i></i></div>Mengambil video, tunggu sebentar...</div>`;
+}
+
+/* ---------- Proses utama ---------- */
+async function run() {
+  const raw = input.value.trim();
+  if (!raw) return showErr("Tautan masih kosong. Tempel tautan video TikTok dulu.");
+  let u;
+  try { u = new URL(raw); } catch { return showErr("Format tautan tidak valid. Contoh: https://vt.tiktok.com/ZSXXAnbkc/"); }
+  if (!/tiktok\.com$/i.test(u.hostname)) return showErr("Tautan harus dari tiktok.com (misalnya vt.tiktok.com atau www.tiktok.com).");
+
+  goBtn.disabled = true; showLoad();
+  try {
+    const res = await fetch(API + encodeURIComponent(raw));
+    if (!res.ok) throw new Error("Server membalas dengan kode " + res.status + ".");
+    const data = await res.json();
+    render(data);
+  } catch (e) {
+    showErr("Gagal mengambil data. " + (e.message || "") + " Periksa koneksi atau coba lagi nanti.");
+  } finally { goBtn.disabled = false; }
+}
+
+/* ---------- Parser JSON fleksibel ---------- */
+function flatten(o, path = "", acc = []) {
+  if (o === null || o === undefined) return acc;
+  if (Array.isArray(o)) o.forEach((v, i) => flatten(v, path + "." + i, acc));
+  else if (typeof o === "object") Object.keys(o).forEach(k => flatten(o[k], path ? path + "." + k : k, acc));
+  else acc.push([path.toLowerCase(), o]);
+  return acc;
+}
+function pickText(items, re) {
+  const f = items.find(([p, v]) => re.test(p.split(".").pop()) && typeof v === "string" && v.trim() && !/^https?:/i.test(v));
+  return f ? f[1].trim() : "";
+}
+function pickNum(items, re) {
+  const f = items.find(([p, v]) => re.test(p.split(".").pop()) && (typeof v === "number" || /^\d+$/.test(v)));
+  return f ? Number(f[1]) : null;
+}
+const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1) + " jt" : n >= 1e3 ? (n / 1e3).toFixed(1) + " rb" : String(n);
+
+function classify(data) {
+  const items = flatten(data);
+  const seen = new Set();
+  const videos = [], audios = [], images = [];
+  let thumb = "";
+  items.forEach(([p, v]) => {
+    if (typeof v !== "string" || !/^https?:\/\//i.test(v) || seen.has(v)) return;
+    seen.add(v);
+    const key = p + " " + v.toLowerCase();
+    if (/avatar|profile_?pic|author.*(image|photo)/.test(p)) return;
+    if (/cover|thumb|poster|preview/.test(p)) { if (!thumb) thumb = v; return; }
+    if (/mp3|music|audio|sound|\.m4a/.test(key)) { audios.push({ url: v, label: "Audio MP3" }); return; }
+    if (/\.(jpe?g|png|webp|gif)(\?|$)/.test(key) || /image|photo|slide|pic/.test(p)) { images.push(v); return; }
+    if (/video|mp4|download|nowm|no_?wm|hd|play|wm|url|link/.test(key)) {
+      let label = "Video";
+      if (/nowm|no_?wm|without|tanpa/.test(key)) label = "Video tanpa watermark";
+      else if (/hd/.test(p)) label = "Video HD";
+      else if (/wm|watermark/.test(p)) label = "Video dengan watermark";
+      videos.push({ url: v, label });
+    }
+  });
+  if (!thumb && images.length === 1 && !videos.length) thumb = images[0];
+  return {
+    videos, audios, images, thumb,
+    title: pickText(items, /^(title|desc|description|caption|text)$/),
+    author: pickText(items, /^(nickname|username|unique_?id|author|author_?name|name)$/),
+    stats: [
+      ["eye", pickNum(items, /^(play_?count|views?|plays)$/)],
+      ["heart", pickNum(items, /^(digg_?count|likes?|like_?count)$/)],
+      ["chat", pickNum(items, /^(comment_?count|comments?)$/)],
+      ["share", pickNum(items, /^(share_?count|shares?)$/)]
+    ].filter(s => s[1] !== null)
+  };
+}
+
+/* ---------- Render hasil ---------- */
+function render(data) {
+  const d = classify(data);
+  const json = esc(JSON.stringify(data, null, 2));
+  const jsonBox = `<details><summary>${ico("code")}Lihat respons JSON</summary><pre>${json}</pre></details>`;
+
+  if (!d.videos.length && !d.audios.length && !d.images.length) {
+    out.innerHTML = `<div class="msg err">${ico("alert")}<div>Tidak ada tautan unduhan di respons API. Pastikan video bersifat publik, lalu coba lagi.</div></div>` + jsonBox;
+    return;
+  }
+
+  const media = d.thumb
+    ? `<img src="${esc(d.thumb)}" alt="Pratinjau video" referrerpolicy="no-referrer">`
+    : `<div class="ph">${ico("play")}</div>`;
+  const stats = d.stats.map(([i, n]) => `<span class="stat">${ico(i)}${fmt(n)}</span>`).join("");
+  const btns = [
+    ...d.videos.slice(0, 4).map((v, i) => ({ ...v, icon: "video", cls: i === 0 ? "go" : "alt" })),
+    ...d.audios.slice(0, 1).map(a => ({ ...a, icon: "music", cls: "blue" }))
+  ].map((b, i) => `<button class="btn ${b.cls}" data-url="${esc(b.url)}" data-name="sedot-tik-${i + 1}${b.icon === "music" ? ".mp3" : ".mp4"}"><span>${ico(b.icon)}${esc(b.label)}</span>${ico("down")}</button>`).join("");
+
+  out.innerHTML = `
+    <article class="res">
+      <div class="thumb">${media}</div>
+      <div class="info">
+        ${d.author ? `<div class="who">${ico("user")}<span>${esc(d.author)}</span></div>` : ""}
+        <h2 class="title">${esc(d.title || "Video TikTok siap diunduh")}</h2>
+        ${stats ? `<div class="stats">${stats}</div>` : ""}
+        <div class="dl">${btns}</div>
+      </div>
+    </article>
+    ${d.images.length ? `<h3 class="sub">${ico("image")}Gambar (${d.images.length})</h3>
+      <div class="imgs">${d.images.map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener" data-dl="${esc(u)}" data-name="sedot-tik-gambar-${i + 1}.jpg"><img loading="lazy" src="${esc(u)}" alt="Gambar ${i + 1}" referrerpolicy="no-referrer"><b>${ico("down")}</b></a>`).join("")}</div>` : ""}
+    ${jsonBox}`;
+
+  out.querySelectorAll(".dl .btn").forEach(b => b.addEventListener("click", () => save(b, b.dataset.url, b.dataset.name)));
+  out.querySelectorAll("[data-dl]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); save(a, a.dataset.dl, a.dataset.name); }));
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- Unduh file ---------- */
+async function save(el, url, name) {
+  const html = el.innerHTML;
+  if (el.tagName === "BUTTON") { el.disabled = true; el.innerHTML = `<span>${ico("down")}Mengunduh...</span>`; }
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw 0;
+    const blob = await r.blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    if (el.tagName === "BUTTON") el.innerHTML = `<span>${ico("check")}Selesai</span>`;
+  } catch {
+    // Jika diblokir CORS, buka langsung di tab baru lalu simpan manual.
+    window.open(url, "_blank", "noopener");
+    if (el.tagName === "BUTTON") el.innerHTML = `<span>${ico("link")}Dibuka di tab baru</span>`;
+  }
+  if (el.tagName === "BUTTON") setTimeout(() => { el.innerHTML = html; el.disabled = false; }, 2500);
+}
+</script>
+</body>
+</html>
